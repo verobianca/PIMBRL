@@ -1,8 +1,8 @@
 import torch
 import torch.nn as nn
 import numpy as np
-import envs
-from utility.utils import clip_tensor 
+from src import envs
+from src.utility.utils import clip_tensor
 
 pi = np.pi
 

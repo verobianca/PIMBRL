@@ -2,9 +2,9 @@ from copy import deepcopy
 import itertools
 import torch
 from torch.optim import Adam
-from NN.RL.deterministic import TD3_net
-from utility.utils import *
-from RLalgo.base import OffPolicy
+from src.NN.RL.deterministic import TD3_net
+from src.utility.utils import *
+from src.RLalgo.base import OffPolicy
 
 class TD3(OffPolicy):
     def __init__(self,env, Actor, Q, act_space_type, a_kwargs:dict, q_kwargs=None,

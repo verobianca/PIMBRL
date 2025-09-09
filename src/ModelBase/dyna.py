@@ -4,8 +4,8 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from src.RLalgo.base import OffPolicy
 
-from utility.utils import *
-from utility.RL import *
+from src.utility.utils import *
+from src.utility.RL import *
 
 class dyna(object):
     '''
@@ -78,11 +78,11 @@ class dyna(object):
                     o, ep_ret, ep_len = self.interact_env(a, o, ep_ret, ep_len,self.real_env,
                         self.real_buffer,self.RL.max_ep_len,self.RL.ep_type,secondbuffer=self.RL.buffer,noref_flag=noref_flag)
 
-            # if self.real_buffer.size>=env_train_start_size and usemodel: 
-            #     # for _ in range(5):
-            #     if self.phyloss_flag: self.trainenv(self.real_buffer,max_train_iter=phy_train_max_iter,dataloss=False,phyloss=True,num_batch=env_num_batch)
-            #     else: self.trainenv(self.real_buffer,max_train_iter=data_train_max_iter,phyloss=False,num_batch=env_num_batch,printflag=False)
-            #     dataloss=self.trainenv(self.real_buffer,max_train_iter=data_train_max_iter,phyloss=False,num_batch=env_num_batch,printflag=True)
+            if self.real_buffer.size>=env_train_start_size and usemodel:
+                 # for _ in range(5):
+                if self.phyloss_flag: self.trainenv(self.real_buffer,max_train_iter=phy_train_max_iter,dataloss=False,phyloss=True,num_batch=env_num_batch)
+                else: self.trainenv(self.real_buffer,max_train_iter=data_train_max_iter,phyloss=False,num_batch=env_num_batch,printflag=False)
+                dataloss=self.trainenv(self.real_buffer,max_train_iter=data_train_max_iter,phyloss=False,num_batch=env_num_batch,printflag=True)
             
             if self.real_buffer.size>=update_after and (self.real_buffer.size % update_every) == 0:
                 for _ in range(RL_update_iter):
@@ -94,33 +94,33 @@ class dyna(object):
                 for t in range(RL_loop_per_epoch):
                     # if self.RL.buffer.size >= update_after:
                         
-                    # with torch.no_grad():
-                    #     if self.RL.buffer.size >= fake_policy_action_after:
-                    #         a = self.RL.ac.get_action(fake_o,noiselist[t])
-                    #     else: a = self.RL.env.action_space.sample()
-                    #     # if self.RL.buffer.size > fake_policy_action_after:policy = self.RL.ac.get_action
-                    #     # else: policy=None
-                    #     self.RL.env.eval()
-                    #     # interact_fakeenvRef(self.real_buffer,self.RL.buffer,self.RL.env,self.env_batch_size,noiselist[self.RL.buffer.size],policy)
-                    #     fake_o, fake_ep_ret, fake_ep_len = self.interact_env(a,
-                    #         fake_o, fake_ep_ret, fake_ep_len,self.RL.env,self.RL.buffer,self.RL.max_ep_len,'d')
-                    #     self.RL.env.train()
+                     with torch.no_grad():
+                         if self.RL.buffer.size >= fake_policy_action_after:
+                             a = self.RL.ac.get_action(fake_o,noiselist[t])
+                         else: a = self.RL.env.action_space.sample()
+                         # if self.RL.buffer.size > fake_policy_action_after:policy = self.RL.ac.get_action
+                         # else: policy=None
+                         self.RL.env.eval()
+                         # interact_fakeenvRef(self.real_buffer,self.RL.buffer,self.RL.env,self.env_batch_size,noiselist[self.RL.buffer.size],policy)
+                         fake_o, fake_ep_ret, fake_ep_len = self.interact_env(a,
+                             fake_o, fake_ep_ret, fake_ep_len,self.RL.env,self.RL.buffer,self.RL.max_ep_len,'d')
+                         self.RL.env.train()
 
                     # if self.RL.buffer.size % update_every == 0 and self.RL.buffer.size>update_after:
-                    if (t+1) % update_every == 0 and self.RL.buffer.size>update_after:
-                        for _ in range(RL_update_iter):
-                            batch = self.RL.buffer.sample_batch(RL_batch_size)
-                            self.RL.update(data=batch)
-                        RL_trained_flag=True  
+                     if (t+1) % update_every == 0 and self.RL.buffer.size>update_after:
+                         for _ in range(RL_update_iter):
+                             batch = self.RL.buffer.sample_batch(RL_batch_size)
+                             self.RL.update(data=batch)
+                         RL_trained_flag=True
 
                             
-                    # if (t+1) % update_every == 0 and self.phyloss_flag and self.RL.buffer.size>env_train_start_size:
-                    #     for _ in range(1):
-                    #         self.trainenv(self.RL.buffer,phy_train_max_iter,dataloss=False,phyloss=True,num_batch=env_num_batch)
-                    #     # self.trainenv(self.RL.buffer,max_train_iter=1,phyloss=False,num_batch=env_num_batch,printflag=True,trainflag=False)
-                    # if (t+1) % update_every == 0 and (not self.phyloss_flag) and self.RL.buffer.size>env_train_start_size:
-                    #     # for _ in range(int(10/self.RL.buffer.size*self.real_buffer.size)):    
-                    #         self.trainenv(self.real_buffer,max_train_iter=phy_train_max_iter,num_batch=env_num_batch)
+                     if (t+1) % update_every == 0 and self.phyloss_flag and self.RL.buffer.size>env_train_start_size:
+                         for _ in range(1):
+                             self.trainenv(self.RL.buffer,phy_train_max_iter,dataloss=False,phyloss=True,num_batch=env_num_batch)
+                         # self.trainenv(self.RL.buffer,max_train_iter=1,phyloss=False,num_batch=env_num_batch,printflag=True,trainflag=False)
+                     if (t+1) % update_every == 0 and (not self.phyloss_flag) and self.RL.buffer.size>env_train_start_size:
+                         for _ in range(int(10/self.RL.buffer.size*self.real_buffer.size)):
+                             self.trainenv(self.real_buffer,max_train_iter=phy_train_max_iter,num_batch=env_num_batch)
                 self.RL.buffer.size,self.RL.buffer.ptr = self.real_buffer.size, self.real_buffer.ptr
 
 

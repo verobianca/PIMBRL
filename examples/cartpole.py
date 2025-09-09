@@ -3,7 +3,7 @@ import torch
 import numpy as np
 from src.ModelBase.dyna import *
 from src.NN import model
-from RLalgo.td3 import TD3
+from src.RLalgo.td3 import TD3
 
 if __name__=='__main__':
     import random
@@ -26,7 +26,7 @@ if __name__=='__main__':
                         hidden_sizes=[256]*2,
                         output_activation=nn.Tanh),# the hyperparameters of the network
             'ep_type':'inf', # the type of episode, 'inf' for infinite, 'finite' for finite (only inf is supported for now)
-            'max_ep_len':400, # the maximum length of an episode
+            'max_ep_len':200, # the maximum length of an episode
             'replay_size':int(5e5) # the max size of the replay buffer
             }
     RL = TD3(**RLinp)

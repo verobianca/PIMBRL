@@ -3,9 +3,9 @@ from copy import deepcopy
 import torch.nn as nn
 import src.utility.RL as RL
 from src.envs import env_base
-from utility.utils import *
-from utility.RL import *
-from NN.RL.base import ActorCritic
+from src.utility.utils import *
+from src.utility.RL import *
+from src.NN.RL.base import ActorCritic
 
 
 class OnPolicy(object):

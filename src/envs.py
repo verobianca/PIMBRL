@@ -3,7 +3,7 @@ import math
 import numpy as np
 import matplotlib.pyplot as plt
 
-from utility.utils import *
+from src.utility.utils import *
 
 
 '''

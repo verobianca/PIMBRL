@@ -2,7 +2,7 @@ import numpy as np
 import gym
 import torch
 import torch.nn as nn
-from utility.utils import check_dict_valid
+from src.utility.utils import check_dict_valid
 
 def mlp(qp:str,
         activation, 
